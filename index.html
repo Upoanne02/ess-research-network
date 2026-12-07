@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ESS research network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1c1b1a;--muted:#6b6863;--line:#e6e2db;--chip:#efece6;--soft:#f8f6f2;--yes:#1f8a4c;--yes-bg:#e5f4eb;--no:#c63b32;--no-bg:#fbe9e7}
+@media (prefers-color-scheme: dark){:root{--bg:#151514;--card:#1f1e1d;--ink:#f1efeb;--muted:#a19d96;--line:#33312e;--chip:#2a2927;--soft:#252422;--yes-bg:#173424;--no-bg:#3a1c19}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:28px 16px 8px;max-width:1240px;margin:0 auto}
+h1{font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:14px;line-height:1.45;max-width:780px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:16px 0 4px}
+.route{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45}
+.route b{display:block;font-size:14px;margin-bottom:2px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px Inter,sans-serif;cursor:pointer}
+.f.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 120px}
+.sec{margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{margin:0;font-size:19px;font-weight:800}
+.sec span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,opacity .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.card.no{opacity:.45}.card.yes{box-shadow:0 0 0 3px var(--yes)}
+.top{display:flex;gap:14px;padding:18px 18px 6px;align-items:flex-start}
+.av{flex:0 0 64px;height:80px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #fff;box-shadow:0 5px 14px rgba(0,0,0,.16);transform:rotate(-2.5deg)}
+.card:nth-child(even) .av{transform:rotate(2deg)}
+.id{flex:1;min-width:0}
+.id h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+.now{font-size:13px;line-height:1.4;font-weight:600}
+.body{padding:4px 18px 4px;flex:1}
+h4{margin:14px 0 6px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.path{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.path li{position:relative;font-size:13px;line-height:1.4;margin:0 0 6px}
+.path li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--c)}
+.path li:last-child::before{background:var(--c)}
+.why{font-size:14px;line-height:1.5;margin:0}
+.hook{font-size:13px;line-height:1.45;margin:8px 0 0;padding:9px 11px;border-left:3px solid var(--c);background:var(--soft);border-radius:0 10px 10px 0}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 2px;align-items:center}
+.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 10px;font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.ver{font-size:11.5px;color:var(--muted);margin-top:8px}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px 16px}
+.vote button{border:0;border-radius:12px;padding:11px;font:700 14px Inter,sans-serif;cursor:pointer}
+.b-yes{background:var(--yes-bg);color:var(--yes)}.b-no{background:var(--no-bg);color:var(--no)}
+.card.yes .b-yes{background:var(--yes);color:#fff}.card.no .b-no{background:var(--no);color:#fff}
+.more{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+.more summary{cursor:pointer;font-weight:700;font-size:14px}
+.more ul{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.more a{color:inherit}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+.tray.show{display:block}
+.tray-in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.tray b{font-size:14px;flex:1}
+.tray button{border:0;border-radius:10px;padding:10px 14px;font:700 13px Inter,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 140px;font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.f{padding:6px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ESS research network</h1>
+  <div class="sub">People who did the Bocconi MSc in Economic and Social Sciences (or another Bocconi economics degree, flagged) and then went to top PhDs, macro research in banks and funds, or central banks. Each card shows the path step by step, why the person is useful to you and what you have in common. Mark Yes or No; choices stay on this device.</div>
+  <div class="routes">
+    <div class="route"><b>The common route</b>ESS, then RA work with a Bocconi professor or IGIER, then a predoc (often Harvard's Social Economics Lab), then a top PhD.</div>
+    <div class="route"><b>The central-bank route</b>ESS, then traineeships at the ECB, Bank of Italy or EIB, often then a PhD and the IMF, BIS or ECB.</div>
+    <div class="route"><b>The bank-research route</b>ESS, then an off-cycle in Goldman Sachs Global Investment Research, then rates or macro research at a bank.</div>
+  </div>
+</header>
+<div class="bar"><div class="bar-in" id="filters"></div></div>
+<main id="main"></main>
+<footer>Sources: the people's own websites and CVs, university and central-bank pages, the ESS 50 programme (7 Sep 2026) and LinkedIn profiles, checked on 8 December 2026. Each card says how it was checked.</footer>
+<div class="tray" id="tray"><div class="tray-in"><b id="trayN"></b><button id="copyList">Copy list</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const CATS={
+ fani:{name:"Roberto Fani's path",desc:"ESS, research-assistant work, then a predoc or a top PhD",color:"#0f6b5c"},
+ phd:{name:"Macro PhD students",desc:"ESS graduates now doing a macro or finance PhD",color:"#2f5fa8"},
+ bank:{name:"Bank and fund research",desc:"Economists and strategists in banks, funds and asset managers",color:"#b5452f"},
+ cb:{name:"Central banks and institutions",desc:"ECB, Fed, Bank of Italy, IMF, BIS and similar",color:"#7a4fa3"},
+ fac:{name:"Young professors",desc:"ESS graduates who are now faculty: role models, harder to reach",color:"#8a6d3b"}
+};
+const LI=s=>"https://www.linkedin.com/in/"+s+"/";
+// v: how the profile was checked
+const P=[
+// ---------- FANI'S PATH
+{id:"fani",n:"Roberto Fani",cat:"fani",now:"Predoc research fellow to Stefanie Stantcheva, Harvard Social Economics Lab (remote, since Jul 2025); predoc RA to Le Barbanchon (ERC WeSET), Bocconi",
+ path:["BSc International Economics and Finance, Bocconi 2021–24 (Columbia exchange)","MSc ESS 2024–26, 110/110 cum laude","RA to Rodemeier, Decarolis, Le Barbanchon; TA in Imperfect Labour Markets","Barclays IB summer analyst 2023 (return offer)","Alberto Alesina Young Economists Award"],
+ why:"The model you gave: shows how far RA work during ESS can take you. Probably applying to PhDs this cycle. Field: labour and public economics.",
+ hook:"ESBS president 2024–25 and founding editor of the Bocconi Economic Journal; you are an ESBS fellow.",
+ li:LI("roberto-fani"),site:"https://robertofani.github.io",email:"roberto.fani@unibocconi.it",v:"Own website and CV"},
+{id:"zanettin",n:"Alberto Dario Zanettin",cat:"fani",now:"Goldman Sachs Global Investment Research, CEEMEA Economics, London, off-cycle macro analyst (since Jul 2026); headline says incoming PhD at Northwestern",
+ path:["BSc BIEF 2020–23","MSc ESS 2023–26, 110/110 cum laude, thesis with Monacelli","RA to Gennaioli 2024–25 and to Stantcheva 2025–26; IGIER project with Monacelli","Goldman Sachs GIR"],
+ why:"Both of your targets in one profile: macro research at Goldman Sachs and a top US PhD. The Northwestern PhD is only in his headline.",
+ hook:"ESBS head of research and co-founder of the Bocconi Economic Journal; thesis with Monacelli.",
+ li:LI("alberto-dario-zanettin-826385209"),v:"LinkedIn profile"},
+{id:"iori",n:"Dario Iori",cat:"fani",now:"Predoc at Harvard with Xavier Gabaix, Gabriel Chodorow-Reich and Ludwig Straub (macro), since Jun 2025",
+ path:["BSc BIEF 2020–23","MSc ESS 2023–26, 110/110 cum laude","IGIER visiting student with Sergeyev","RA to Altomonte and Sonno"],
+ why:"A macro predoc at Harvard: the closest to your interest among the predocs.",
+ hook:"Worked with Sergeyev, who is on your professors list.",
+ li:LI("dario-iori"),v:"LinkedIn profile"},
+{id:"nespoli",n:"Gabriele Nespoli",cat:"fani",now:"Predoc with Stefanie Stantcheva, Harvard Social Economics Lab (since Sep 2026)",
+ path:["MSc ESS 2024–26 (Aarhus exchange)","RA to Boeri and Tabellini at Fondazione Debenedetti, 2025","Harvard predoc"],
+ why:"Same cohort as Fani and just landed the predoc: the freshest advice on how applications work.",
+ hook:"Recent ESS graduate.",li:LI("gabrielenespoli"),v:"LinkedIn profile"},
+{id:"nuzzi",n:"Francesco Nuzzi",cat:"fani",now:"PhD candidate, Harvard (Social Economics Lab)",
+ path:["BSc ESS 2020","MSc ESS (lab bio)","Predoc in Stantcheva's lab","JME 2024 with Stantcheva on how people understand inflation"],
+ why:"Works on inflation perceptions, a macro topic, and went from predoc to the Harvard PhD.",
+ hook:"ESS graduate.",email:"francesconuzzi@fas.harvard.edu",site:"https://socialeconomicslab.org/social-economics-lab-about/",v:"Harvard lab page"},
+{id:"pizzimenti",n:"Cristoforo Pizzimenti",cat:"fani",now:"PhD student, Northwestern (since 2020), Bank of Italy Stringher scholarship",
+ path:["MSc ESS 2016–19, 110/110 cum laude, thesis on monetary policy","ECB trainee, DG Economics forecasting, 2018–19","Princeton predoc with Atif Mian 2019–20","Northwestern PhD"],
+ why:"Monetary thesis, ECB traineeship, Princeton predoc, top PhD: a clean macro path.",
+ hook:"ESS graduate.",li:LI("cristoforo-pizzimenti-75b0a0a6"),v:"LinkedIn profile"},
+{id:"sarac",n:"Sara C.",cat:"fani",now:"PhD student, Princeton (2025–)",
+ path:["MSc ESS 2021–23, 110/110 cum laude","RA at Collège de France, HEC and HBS (2023)","Mediobanca SGR junior economist intern 2024","Bocconi LEAP predoc 2024–25"],
+ why:"Shows the route of several short RA jobs plus a Bocconi predoc before a top PhD.",
+ hook:"ESS graduate. LinkedIn shows only the initial of the surname.",li:LI("sara-c-b71885166"),v:"LinkedIn profile"},
+{id:"veronesi",n:"Sara Veronesi",cat:"fani",now:"PhD student, Columbia, Business Economics (since 2025)",
+ path:["MSc ESS 2021–23","LSE World Management Survey 2021","IGIER RA to La Ferrara","Chicago Booth field research associate for Colonnelli (Uganda) 2023–25"],
+ why:"From an IGIER RA job to a two-year field predoc and Columbia.",
+ hook:"ESS graduate.",li:LI("sara-veronesi-6b393a197"),v:"LinkedIn profile"},
+{id:"ferrario",n:"Beatrice Ferrario",cat:"fani",now:"PhD candidate, Harvard (public and labour economics)",
+ path:["BSc and MSc ESS","Stantcheva's Social Economics Lab"],
+ why:"Another ESS graduate who went through Stantcheva's lab to the Harvard PhD.",
+ hook:"ESS graduate.",site:"https://socialeconomicslab.org/social-economics-lab-about/",v:"Harvard lab page"},
+{id:"saccarola",n:"Matteo Saccarola",cat:"fani",now:"Howard and Nancy Marks Fellow, Chicago Booth (after a Berkeley PhD, 2026)",
+ path:["MSc ESS 2019, cum laude","IGIER student researcher 2017–19","NBER pre-doctoral fellowship in behavioural macro 2023–25","PhD Berkeley"],
+ why:"Behavioural macro and household finance; started as an IGIER student researcher.",
+ hook:"ESS graduate; IGIER.",email:"msaccarola@berkeley.edu",site:"https://matteosaccarola.github.io",v:"Berkeley job-market roster"},
+
+// ---------- MACRO PHDs
+{id:"zanotti",n:"Luca Zanotti",cat:"phd",now:"PhD student, Northwestern (since 2023), macro: monetary policy and public debt",
+ path:["BSc International Politics and Government, Bocconi 2017–20","MSc ESS 2020–23","RA to Guido Tabellini; RA at HBS and Princeton","European Commission DG ECFIN; Bank of Italy Stringher internship; visiting PhD at the Bank of Italy, winter 2026"],
+ why:"Macro PhD at a top US school with strong central-bank links.",
+ hook:"ESS graduate; IGIER RA.",email:"luca.zanotti@u.northwestern.edu",site:"https://lzanotti1999.github.io",li:LI("luca-zanotti-6066b0176"),v:"Own CV (Dec 2026)"},
+{id:"bellifemine",n:"Marco Bellifemine",cat:"phd",now:"PhD candidate, LSE and Centre for Macroeconomics; on the 2026/27 job market",
+ path:["BSc and MSc ESS","Visiting student at IGIER","Job-market paper: \"Can't Lend or Won't Lend? Beliefs and the Macroeconomics of Financial Crises\""],
+ why:"Macro and financial crises: very close to your interests, and about to become a professor.",
+ hook:"ESS graduate; IGIER.",email:"m.bellifemine@lse.ac.uk",site:"https://marcobellifemine.com",v:"LSE page"},
+{id:"paolucci",n:"Tommaso Paolucci",cat:"phd",now:"PhD candidate in macro, LSE",
+ path:["BSc and MSc ESS","RA at Bocconi","ECB financial stability analyst, Macroprudential Policy Division"],
+ why:"Macro, monetary economics and central banking, with ECB experience before the PhD.",
+ hook:"ESS graduate.",email:"t.paolucci@lse.ac.uk",site:"https://www.lse.ac.uk/economics/people/research-students/tommaso-paolucci",v:"LSE page"},
+{id:"macaluso",n:"Delia Macaluso",cat:"phd",now:"PhD candidate in macro, LSE",
+ path:["MSc ESS","RA, Economics Department, Oxford"],
+ why:"Works on how monetary policy reallocates resources across firms.",
+ hook:"ESS graduate.",email:"d.macaluso@lse.ac.uk",site:"https://www.lse.ac.uk/people/delia-macaluso",v:"LSE page"},
+{id:"bonfanti",n:"Giovanni Bonfanti",cat:"phd",now:"PhD candidate, Columbia, international macro and finance (2025/26 job market; current post not found)",
+ path:["Bachelor's and master's in Economics and Social Sciences, Bocconi","Bank of Italy; European Commission"],
+ why:"International finance and EU common debt: the closest topic to your writing sample.",
+ hook:"ESS graduate. Based on one bio (Bruegel).",site:"https://www.bruegel.org/people/giovanni-bonfanti",v:"Bruegel bio only"},
+{id:"fallico",n:"Nunzio Fallico",cat:"phd",now:"Third-year PhD student, Boston University: macro, monetary, household finance",
+ path:["BSc BEMACS 2018–21","MSc ESS from 2021","Macro Research Group with Monacelli","ECB in-company training 2021; Barclays intern 2020"],
+ why:"Macro PhD after working in Monacelli's group and an ECB stint.",
+ hook:"Monacelli's macro group.",email:"fallico@bu.edu",li:LI("nunziofallico"),v:"Own CV (IGIER)"},
+{id:"derosa",n:"Paolo de Rosa",cat:"phd",now:"PhD candidate, CEMFI (Madrid), banking and macro-finance; job market, expected 2027",
+ path:["BA ESS 2015–18","MSc ESS 2018–21","RAs at Bocconi (Altomonte, Ottaviano, Sonno; Rindi)","Job-market paper on the real effects of ECB TLTROs"],
+ why:"Studies ECB policy and banks: a European macro-finance PhD route.",
+ hook:"ESS graduate.",email:"paolo.derosa@cemfi.edu.es",site:"https://p-derosa.github.io",v:"Own CV"},
+{id:"orsenigo",n:"Lorenzo Orsenigo",cat:"phd",now:"PhD student, Mannheim (2025 cohort), macro and monetary",
+ path:["BSc Political Science, Bocconi","MSc ESS, thesis on the Phillips curve","Internship at the Bocconi Economics Department"],
+ why:"Just started a macro PhD in Europe: recent experience of applications.",
+ hook:"ESS graduate.",site:"https://www.uni-mannheim.de/gess/programs/cdse/our-students/2025/lorenzo-orsenigo/",v:"Mannheim page"},
+{id:"palomba",n:"Filippo Palomba",cat:"phd",now:"PhD candidate, Princeton, econometrics (expected 2027)",
+ path:["BSc Padua 2016","MSc ESS 2019","Econometrica 2025"],
+ why:"Econometrics at Princeton, already published in Econometrica.",
+ hook:"ESS graduate.",email:"fpalomba@princeton.edu",site:"https://filippopalomba.github.io",v:"Own CV"},
+{id:"tarsia",n:"Romano Tarsia",cat:"phd",now:"PhD candidate, LSE, environmental economics",
+ path:["MSc ESS","ECB trainee, DG Economics","RA at Baffi Carefin","Bocconi academic fellow teaching monetary and international macro"],
+ why:"Taught monetary and international macro at Bocconi and was an ECB trainee.",
+ hook:"ESS graduate; taught at Bocconi.",site:"https://romanotarsia.com",v:"LSE page"},
+
+// ---------- BANK AND FUND RESEARCH
+{id:"russo",n:"Maria Chiara Russo",cat:"bank",now:"Morgan Stanley, Associate, EUR Rates Research (since Dec 2024)",
+ path:["ESS (DES-ESS); year not shown","ECB DG Statistics trainee","Goldman Sachs GIR, EM / FX Strategy, off-cycle 2022–23","Barclays AVP, Rates Research 2023–24"],
+ why:"The bank-research route from ESS: GS GIR off-cycle, then rates research at Barclays and Morgan Stanley.",
+ hook:"ESS graduate; did the GS GIR off-cycle.",li:LI("maria-chiara-russo-2a5214194"),v:"LinkedIn profile"},
+{id:"cozzi",n:"Gabriele Cozzi",cat:"bank",now:"Deutsche Bank, Rates and Inflation Strategist, London (since 2022)",
+ path:["MSc ESS 2014–17, thesis with Monacelli","European Commission DG ECFIN intern 2016","ECB forecasting trainee 2017–18","Société Générale US Economics research, New York 2019–20; Anima global economist 2020–22"],
+ why:"From ESS through the ECB and US economics research to rates strategy in London.",
+ hook:"Thesis with Monacelli.",li:LI("gabriele-cozzi-7a0a7596"),v:"LinkedIn profile"},
+{id:"porfidia",n:"Elena Porfidia",cat:"bank",now:"Goldman Sachs Global Investment Research, Macro Research Analyst (since Apr 2026)",
+ path:["BSc BEMACS, Bocconi 2020–23 (not ESS)","MSc Computational Analysis and Public Policy, Chicago 2023–25","GS GIR Portfolio Strategy off-cycle 2025–26"],
+ why:"Joined GS macro research this year, after an off-cycle in GIR.",
+ hook:"Bocconi BSc.",li:LI("elena-porfidia-261ab81ba"),v:"LinkedIn profile"},
+{id:"leonardi",n:"Edoardo Leonardi",cat:"bank",now:"Capula Investment Management, Inflation Strategist (since 2024)",
+ path:["Bocconi link: 2017 RA at the Baffi Carefin centre (degree not shown)","Bank of England research intern 2020","PhD LSE 2019–23 (macro), RA to Ricardo Reis","Schonfeld macro analyst 2023–24"],
+ why:"Macro PhD then a hedge fund: shows the buy-side research route.",
+ hook:"Baffi Carefin RA.",li:LI("edoardo-leonardi"),v:"LinkedIn profile (Bocconi degree not visible)"},
+{id:"saponaro",n:"Giorgio Saponaro",cat:"bank",now:"Bridgewater Associates, Research Associate, Global Macro systematic (since 2025)",
+ path:["\"Research Professional at Bocconi\" on profile (degree not visible)","PhD Harvard 2017–23","Graham Capital quant 2023–25"],
+ why:"Harvard PhD then systematic macro at Bridgewater.",
+ hook:"Bocconi link.",li:LI("giorgio-saponaro-17ab0524a"),v:"LinkedIn profile (Bocconi degree not visible)"},
+{id:"brunelli",n:"Lorenzo Brunelli",cat:"bank",now:"PIMCO, SVP, Fixed Income Strategist; leads the global fixed income strategy team, London",
+ path:["Undergraduate Economics and Finance and Master's in Finance, Bocconi","CFA","PIMCO product strategist"],
+ why:"Markets strategist at one of the largest bond investors.",
+ hook:"Bocconi graduate.",site:"https://www.pimco.com/us/en/experts/lorenzo-brunelli",v:"PIMCO bio"},
+{id:"ardagna",n:"Silvia Ardagna",cat:"bank",now:"Barclays, Chief European Economist (joined 2021; check it is still current)",
+ path:["Master's, Bocconi 1995","PhD Boston College 2000","Harvard; BofA senior economist; Goldman Sachs MD"],
+ why:"Senior role model: the head of European economics at a large bank.",
+ hook:"Bocconi alumna. Senior.",site:"https://www.unibocconi.it/en/news/researcher-you-learn-something-every-day-your-life",v:"Bocconi news (2024)"},
+{id:"defend",n:"Monica Defend",cat:"bank",now:"Head of Amundi Investment Institute; Amundi Executive Committee",
+ path:["Bocconi degree (DES, the predecessor of ESS)","Bocconi econometrics teaching assistant","Pioneer quant research; Amundi Global Head of Research"],
+ why:"Senior role model: started as a Bocconi TA and now heads research at Europe's largest asset manager.",
+ hook:"DES/ESS alumna. Senior.",site:"https://int.media.amundi.com/news/monica-defend",v:"Amundi bio"},
+{id:"barbieri",n:"Riccardo Barbieri Hermitte",cat:"bank",now:"Director General of the Treasury, Italian Ministry of Economy and Finance (since Jan 2023)",
+ path:["First degree in ESS","PhD NYU","About 25 years in markets research, mainly at JP Morgan and Morgan Stanley","MEF Chief Economist from 2015"],
+ why:"Senior role model: ESS, sell-side economist, then the top of Italian economic policy.",
+ hook:"ESS alumnus. Senior.",site:"https://www.bruegel.org/people/riccardo-barbieri",v:"Bruegel bio"},
+
+// ---------- CENTRAL BANKS AND INSTITUTIONS
+{id:"bernasconi",n:"Roberto Bernasconi",cat:"cb",now:"ECB, Research Analyst (since 2025)",
+ path:["BSc Finance, Bocconi","MSc ESS 2022–24 (the page says Milan)","ECB research analyst, no PhD"],
+ why:"The nearest step for you: straight from the ESS master's to an ECB research analyst job.",
+ hook:"Recent ESS graduate.",v:"ECB profile"},
+{id:"mattei",n:"Ilaria Mattei",cat:"cb",now:"BIS, Senior Financial Market Analyst, Monetary and Economic Department (since Feb 2020)",
+ path:["MSc ESS","European Commission DG ECFIN","ECB Analytical Credit and Master Data division"],
+ why:"Markets analyst at the central bank of central banks, without a PhD.",
+ hook:"ESS graduate.",site:"https://www.bis.org/author/ilaria_mattei.htm",v:"BIS page"},
+{id:"barbiero",n:"Francesca Barbiero",cat:"cb",now:"ECB, Senior Economist (since 2023), previously Monetary Analysis",
+ path:["MSc ESS 2009–11, 110/110 cum laude","Bruegel RA 2012–13","ECB research analyst 2014–18","PhD Goethe University Frankfurt"],
+ why:"Monetary analysis at the ECB, with a PhD done while working.",
+ hook:"ESS graduate.",li:LI("francesca-barbiero-4a646840"),v:"LinkedIn profile"},
+{id:"ferrari",n:"Alessandro Ferrari",cat:"cb",now:"ECB, Lead Economist, Monetary Analysis Division (2026–)",
+ path:["BA and MSc ESS 2006–11","PhD Bocconi 2018","Bank of Italy monetary policy 2016–22; ECB 2019–20 and from 2022"],
+ why:"The model for ESS to monetary policy at the Bank of Italy and the ECB.",
+ hook:"ESS alumnus.",site:"https://www.ecb.europa.eu/pub/research/authors/profiles/alessandro-ferrari.en.html",v:"ECB profile"},
+{id:"foroni",n:"Claudia Foroni",cat:"cb",now:"ECB, Team Lead Economist, DG Economics (2026–)",
+ path:["BA and MA ESS 2002–07","PhD EUI 2012","Norges Bank 2012–16; ECB; Bundesbank 2017–18; ECB from 2018"],
+ why:"Forecasting and nowcasting across three central banks.",
+ hook:"ESS alumna.",site:"https://www.ecb.europa.eu/pub/research/authors/profiles/claudia-foroni.en.html",v:"ECB profile"},
+{id:"pierri",n:"Nicola Pierri",cat:"cb",now:"IMF Economist",
+ path:["BSc and MSc ESS 2007–13","Bank of Italy research intern 2015 and 2017","PhD Stanford 2018","IMF Research Department, then country work"],
+ why:"A direct ESS to US PhD to IMF route.",
+ hook:"ESS alumnus.",site:"https://nicolapierri.com",v:"IMF CV and own site"},
+{id:"manera",n:"Andrea Manera",cat:"cb",now:"IMF Economist, Ukraine team (since 2022)",
+ path:["MSc ESS 2013–15","Goldman Sachs off-cycle analyst 2016","PhD MIT, with RA and TA work 2018–22"],
+ why:"Goldman Sachs, then an MIT PhD, then the IMF.",
+ hook:"ESS graduate.",li:LI("andrea-manera"),v:"LinkedIn profile"},
+{id:"cavallino",n:"Paolo Cavallino",cat:"cb",now:"BIS, Senior Economist, Monetary and Economic Department",
+ path:["BA in PR and Advertising, IULM","MSc ESS 2006–09","PhD NYU 2015","IMF Economist Program 2015–18; BIS from 2018"],
+ why:"Came into ESS from a non-economics degree and reached the IMF and the BIS.",
+ hook:"ESS alumnus.",site:"https://www.bis.org/author/paolo_cavallino.htm",v:"BIS page and CV"},
+{id:"mangiante",n:"Giacomo Mangiante",cat:"cb",now:"Bank of Italy, Senior Economist (since Dec 2024)",
+ path:["MSc ESS 2015–17","EIB trainee; ECB macroprudential trainee 2018","PhD HEC Lausanne; Bank of England PhD intern 2021–22"],
+ why:"The 'collect traineeships' route: EIB, ECB and Bank of England before the Bank of Italy.",
+ hook:"ESS graduate.",li:LI("giacomo-mangiante-04482b114"),site:"https://sites.google.com/view/giacomomangiante/home-page",v:"LinkedIn and own site"},
+{id:"loforte",n:"Giulia Lo Forte",cat:"cb",now:"Economist, Federal Reserve Board (2025–)",
+ path:["BSc and MSc ESS 2015–18","RA to Ottaviano and Altomonte","PhD UBC 2025"],
+ why:"From an RA job at Bocconi to the Fed Board.",
+ hook:"ESS graduate.",email:"giulia.loforte@frb.gov",site:"https://loforteg.github.io",v:"Own CV"},
+{id:"loiacono",n:"Francesco Loiacono",cat:"cb",now:"EBRD, Principal Research Economist",
+ path:["ESS, class of 2013"],
+ why:"Research economist at a development bank.",
+ hook:"Spoke at the ESS 50 event (7 Sep 2026).",site:"https://economics.unibocconi.eu/sites/default/files/media/files/ESS50-7September2026%20%282%29.pdf",v:"ESS 50 programme"},
+{id:"metallo",n:"Livia di Raimondo Metallo",cat:"cb",now:"Prometeia, Junior Economist",
+ path:["Recent ESS graduate","Tortuga think tank"],
+ why:"The most junior person here: Italian macro forecasting right after ESS.",
+ hook:"Spoke at the ESS 50 event (7 Sep 2026).",site:"https://economics.unibocconi.eu/sites/default/files/media/files/ESS50-7September2026%20%282%29.pdf",v:"ESS 50 programme"},
+{id:"pierluigi",n:"Beatrice Pierluigi",cat:"cb",now:"ECB, Head of Division, Business Cycle Analysis",
+ path:["BSc ESS 1989–94","PhDs York and Pavia","Centro Studi Confindustria; ECB from 2003"],
+ why:"Senior role model: runs the division that produces the ECB's euro-area forecasts.",
+ hook:"ESS alumna. Senior.",site:"https://www.ecb.europa.eu/pub/research/authors/profiles/beatrice-pierluigi.en.html",v:"ECB profile"},
+{id:"cipriani",n:"Marco Cipriani",cat:"cb",now:"Federal Reserve Bank of New York, Deputy Director of Research (2026–)",
+ path:["BA Economics, Bocconi 1996 (not ESS)","JP Morgan currency research, London 1996–97","MSc LSE; PhD NYU; IMF"],
+ why:"Senior role model: started in bank FX research, now runs research at the New York Fed.",
+ hook:"Bocconi alumnus. Senior.",site:"https://www.newyorkfed.org/medialibrary/media/research/economists/cipriani/cipriani_cv.pdf",v:"NY Fed CV"},
+
+// ---------- YOUNG PROFESSORS
+{id:"damico",n:"Leonardo D'Amico",cat:"fac",now:"Assistant Professor, Chicago Booth (from 2027); Princeton postdoc 2025–26",
+ path:["BSc and MSc ESS 2013–18","Junior economist on the Italian Prime Minister's staff 2021–22","PhD Harvard 2025, macro and finance"],
+ why:"Macro-finance at Harvard and Booth; the strongest recent ESS outcome in macro.",
+ hook:"ESS graduate.",email:"leonardo.damico@chicagobooth.edu",site:"https://leonardodamico.github.io",v:"Own CV"},
+{id:"mantovani",n:"Cristiano Mantovani",cat:"fac",now:"Senior Lecturer, University of Melbourne (2024–)",
+ path:["MSc ESS 2014","MSc Barcelona School of Economics 2017","PhD Pompeu Fabra 2023, macro and labour"],
+ why:"Macro and labour; teaches at Melbourne.",
+ hook:"You did your exchange at Melbourne.",email:"cristiano.mantovani@unimelb.edu.au",site:"https://cristianomantovani.github.io",v:"Own CV"},
+{id:"prato",n:"Marta Prato",cat:"fac",now:"Assistant Professor, Bocconi (since 2023)",
+ path:["BSc and MSc ESS (Yale exchange)","RA to Pavoni","PhD Chicago 2022; Yale postdoc"],
+ why:"Growth and innovation; QJE and JPE papers. Also on your professors list.",
+ hook:"ESS alumna, now at Bocconi.",site:"https://martaprato.com",v:"Own CV"},
+{id:"corradini",n:"Viola Corradini",cat:"fac",now:"Assistant Professor, Columbia Business School (2025–)",
+ path:["BSc and MSc ESS 2015–17","RA to La Ferrara and Tabellini; RA to Olken, Angrist and Pathak","Bank of Italy PhD intern 2020; PhD MIT 2024"],
+ why:"Several RA jobs, an MIT PhD and a Columbia job.",
+ hook:"ESS alumna.",email:"viola.corradini@columbia.edu",v:"Columbia CV"},
+{id:"mtabellini",n:"Marco Tabellini",cat:"fac",now:"Harvard Business School (as of a 2021 article)",
+ path:["BSc and MSc ESS","PhD MIT"],
+ why:"Gave an interview with advice on PhD applications.",
+ hook:"ESS alumnus.",v:"Interview on traileoni.it (2021)"},
+{id:"giometti",n:"Marco Giometti",cat:"fac",now:"Assistant Professor of Finance, Universidad Carlos III de Madrid (2022–)",
+ path:["MSc ESS 2015","PhD Wharton Finance 2022"],
+ why:"Banking and credit markets.",
+ hook:"ESS graduate.",email:"mgiomett@emp.uc3m.es",v:"UC3M page"},
+{id:"moscariello",n:"Paola Moscariello",cat:"fac",now:"Assistant Professor, NYU",
+ path:["BSc BIEMF","MSc ESS 2016–18","PhD Princeton, micro theory and political economy"],
+ why:"Theory rather than macro; ESS class of 2018.",
+ hook:"Listed in the ESS 50 brochure.",email:"pm27@princeton.edu",v:"Princeton CV"}
+];
+
+// Seen only on LinkedIn search cards (profile not opened)
+const CARDS=[
+ ["Rocco Incardona","ECB, Economist-Statistician; headline mentions the ESS master's","incarro"],
+ ["Ege Öndeş","IMF; headline \"Bocconi ESS\"","ege-ondes"],
+ ["Katia Gonchar","Morgan Stanley, Analyst, Macro/FX","ekaterinagonchar304"],
+ ["Gabriele Carta","Bank of Italy, Economist","gabriele-carta-4089b6104"],
+ ["Tommaso Orlando","Bank of Italy, Economist","tommaso-orlando-b9aa1616"],
+ ["Chiara Percivalle","ECB, Research Analyst","chiara-percivalle-9a0185131"],
+ ["Michele Marcaletti","IMF, Economist (EP)","michelemarcaletti"],
+ ["Giulia Bellicoso","Macro and sovereign debt economist, ex Capital Economics","giulia-bellicoso-93a243153"],
+ ["Pietro Ghiringhelli","Moody's Analytics, Associate Economist","pietro-ghiringhelli-38bb38121"],
+ ["Edoardo Marcelli","PhD, Chicago Booth","edoardo-marcelli-2b3879129"],
+ ["Daniele Goffi","PhD, Brown","daniele-goffi-9510a4133"],
+ ["Chiara Motta","PhD, Berkeley Haas","chiara-motta-a46480114"],
+ ["Davide Melcangi","New York Fed, Research Advisor","davide-melcangi-ba737a9a"]
+];
+
+const KEY="anna-ess-network-v1";
+let votes={};try{votes=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(votes))}catch(e){}};
+let view="all";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ini=n=>{const w=n.split(" ").filter(x=>/^[A-ZÀ-Ý]/.test(x));return (w[0][0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
+function card(p){
+  const C=CATS[p.cat],v=votes[p.id]||"";
+  const links=[p.li?`<a class="mini" target="_blank" rel="noopener" href="${p.li}">LinkedIn</a>`:"",p.site?`<a class="mini" target="_blank" rel="noopener" href="${p.site}">Website</a>`:"",p.email?`<button class="mini" data-copy="${p.email}">Copy email</button>`:""].join("");
+  return `<article class="card ${v}" data-id="${p.id}" style="--c:${C.color}">
+  <div class="top"><div class="av">${ini(p.n)}</div><div class="id"><h3>${esc(p.n)}</h3><div class="now">${esc(p.now)}</div></div></div>
+  <div class="body">
+    <h4>Path</h4><ul class="path">${p.path.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h4>Why for you</h4><p class="why">${esc(p.why)}</p>
+    <p class="hook"><b>In common:</b> ${esc(p.hook)}</p>
+    <div class="links">${links}</div>
+    <div class="ver">Checked: ${esc(p.v)}</div>
+  </div>
+  <div class="vote"><button class="b-yes" data-v="yes">Yes</button><button class="b-no" data-v="no">No</button></div>
+  </article>`;
+}
+function render(){
+  const n={all:P.length,yes:P.filter(p=>votes[p.id]==="yes").length,open:P.filter(p=>!votes[p.id]).length,no:P.filter(p=>votes[p.id]==="no").length};
+  document.getElementById("filters").innerHTML=[["all","All"],["yes","Yes"],["open","Not decided"],["no","No"]].map(([k,l])=>`<button class="f ${view===k?"on":""}" data-f="${k}">${l} · ${n[k]}</button>`).join("");
+  const keep=p=>view==="all"||(view==="yes"&&votes[p.id]==="yes")||(view==="no"&&votes[p.id]==="no")||(view==="open"&&!votes[p.id]);
+  let h="";
+  for(const k of Object.keys(CATS)){
+    const items=P.filter(p=>p.cat===k&&keep(p)).map(card).join("");
+    if(items)h+=`<div class="sec"><h2 style="color:${CATS[k].color}">${CATS[k].name}</h2><span>${CATS[k].desc}</span></div><div class="grid">${items}</div>`;
+  }
+  if(view==="all")h+=`<details class="more"><summary>Seen only on LinkedIn search results (${CARDS.length}), to check before writing</summary><ul>${CARDS.map(c=>`<li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/${c[2]}/">${esc(c[0])}</a>: ${esc(c[1])}</li>`).join("")}</ul></details>`;
+  document.getElementById("main").innerHTML=h||`<p class="sub">Nothing here yet.</p>`;
+  const yes=P.filter(p=>votes[p.id]==="yes");
+  document.getElementById("tray").classList.toggle("show",yes.length>0);
+  document.getElementById("trayN").textContent=`${yes.length} selected`;
+}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1400)}
+async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){prompt("Copy:",t)}}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f){view=b.dataset.f;render();return}
+  if(b.dataset.copy){copy(b.dataset.copy,"Email copied");return}
+  if(b.dataset.v){const id=b.closest(".card").dataset.id;votes[id]=votes[id]===b.dataset.v?undefined:b.dataset.v;if(!votes[id])delete votes[id];save();render();return}
+  if(b.id==="copyList")copy(P.filter(p=>votes[p.id]==="yes").map(p=>`${p.n} – ${p.now} – ${p.li||p.site||p.email||""}`).join("\n"),"List copied");
+});
+render();
+</script>
+</body>
+</html>
